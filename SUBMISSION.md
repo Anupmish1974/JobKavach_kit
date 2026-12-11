@@ -1,32 +1,63 @@
-# Unstop form answers ([ ] wali jagah apni real detail se bharo)
+# JobKavach: Fraudulent Job and Internship Detector
 
-1. Team Name: [registered team name]
+**Hackathon:** AI BuildFest 2026 (Frontend Arena x Adaption)
+**Track / Problem Statement:** Track 01, AI for Trust and Security, PS 01: Intelligent Detection of Fraudulent Job and Internship Opportunities
+**Team:** Nexus Coders
+**Members:** Anoop Mishra, [MEMBER 2 NAME]
+**Point of contact:** Anoop Mishra, [EMAIL]
 
-2. Project Title: JobKavach: AI Fraud Detector for Jobs and Internships
+**Demo video:** [PASTE LINK]
+**Live app (optional):** [PASTE LINK]
+**Model weights (optional):** [HUGGING FACE LINK]
 
-3. Problem Statement: PS 01, Intelligent Detection of Fraudulent Job & Internship Opportunities (Track 01: AI for Trust & Security). Students and job seekers face fake postings that ask for fees or personal data, leading to money loss and identity theft.
+## 1. Problem
+Students and job seekers are exposed to fake job postings and internship scams. These lead to money loss, identity theft and exploitation. JobKavach checks a job or internship posting before the person applies and says how risky it is and why.
 
-4. Project Description: A user pastes a job or internship posting. Our fine-tuned model returns a risk level (High, Medium, Low), plain-language reasons and a safe next step. A separate keyword check highlights signals such as fee requests, Telegram/WhatsApp hiring and requests for ID or bank data. It is built for students, freshers and placement cells.
+## 2. Solution
+The user pastes a job posting into the app. JobKavach returns:
+1. A fraud-risk verdict and risk level, from a model we trained with Adaption AutoScientist.
+2. A plain-language explanation of which patterns made the posting suspicious (for example upfront fees, unrealistic salary, personal-data requests, vague company details, messaging-app-only contact).
+3. A simple interface where anyone can evaluate a posting.
 
-5. Adaption Workflow: We prepared prompt-completion data from EMSCAD and India-style examples, [generated N rows with Invent-a-Dataset], processed it with Adaptive Data, and trained [base model] with AutoScientist. We then exported the weights and connected them to a Gradio app.
+## 3. Dataset (Adaption Adaptive Data)
+- **Source:** Kaggle "Real / Fake Job Posting Prediction" (EMSCAD), `fake_job_postings.csv`: 17,880 postings, 866 labelled fraudulent. Credit to the original dataset authors.
+- **Preparation:** `prepare_data.py` selects the useful fields (title, company profile, description, requirements, benefits, salary, etc.), builds training examples and splits them into `train.csv`, `train_500.csv` and `test.csv`. `seed_jobguard.csv` holds [DESCRIBE: seed examples].
+- **Adaptive Data:** we uploaded `train_500.csv` to Adaption and ran Adaptive Data, which produced the augmented version `train_500.csv (augmented)` (status: Success). `train.csv` was also augmented.
+- **Imbalance:** fraud postings are about 4.8% of the data. [DESCRIBE how you handled this, for example by balancing the 500-row sample.]
 
-6. Dataset: EMSCAD (Kaggle "Real or Fake Job Posting Prediction"): all fraudulent rows and a random 1500 real rows, with long fields truncated and converted to prompt-completion pairs. Added 48 India-style seed examples [and N Adaption-generated rows]. Explanations were created with keyword rules. Final training rows: [number].
+## 4. Model training (Adaption AutoScientist)
+- We trained our own model with AutoScientist on the augmented `train_500.csv`.
+- Run status: **Success**. Reported gain: **76.6%** over [BASE MODEL / METRIC NAME].
+- Screenshots of the Adaption dashboard are in `screenshots/`.
+- Training was done on Adaption, not by calling a third-party AI API.
 
-7. Source Code: [GitHub link]
+## 5. Results
+| Model | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|
+| Baseline (`baseline.py`) | [..] | [..] | [..] | [..] |
+| AutoScientist-trained model | [..] | [..] | [..] | [..] |
 
-8. Working Demo: [Gradio link]
+Evaluated on `test.csv`. [ADD 1 or 2 sentences about what the numbers show.]
 
-9. Demo Video: [Drive/YouTube link]
+## 6. How to run
+```bash
+git clone https://github.com/Anupmish1974/JobKavach_kit
+cd JobKavach_kit
+pip install -r requirements.txt   # add this file if missing
+python prepare_data.py            # rebuilds the datasets
+python baseline.py                # baseline score
+python app.py                     # starts the app
+```
+[CHECK app.py: if it uses Streamlit, the command is `streamlit run app.py`. Mention any API key or env variable needed.]
 
-10. Training Evidence: [Hugging Face link]. AutoScientist win rate: base [x] vs trained [y]. Our 12-case held-out smoke test: scams caught [a/6], false alarms [b/6]. TF-IDF baseline on the same cases: [paste baseline.py output]. Limitations: older, mostly non-Indian base data and a small test set.
+## 7. Limitations
+- The training data (EMSCAD) is mostly English and comes from an older period, so new scam styles may be missed.
+- The model gives a risk estimate, not proof. Users should verify the company independently.
+- Only 500 training rows were used for the AutoScientist run because of the 48-hour limit.
+- [ADD your own limitations.]
 
----
-# Invent-a-Dataset prompt
-Create 500 examples of Indian job and internship postings, balanced across HIGH, MEDIUM and LOW fraud risk. Include registration-fee, task/rating, fake offer letter, OTP/ID theft and overseas visa scams, and also genuine postings, including ones that say "no fees". Use fictional company names. Columns: prompt, completion. prompt = "Check this job/internship posting for fraud. Reply only in JSON with keys risk (HIGH, MEDIUM or LOW), reasons (list), next_step.\n\nPOSTING:\n<posting>". completion = that JSON with specific reasons.
+## 8. Real-world usefulness
+Students can check a posting in seconds before sharing documents or paying any fee. The explanation shows why a posting looks suspicious, so users learn to spot scams themselves.
 
-# Demo video (2 min)
-0:00 Problem: fee maang ne wale fake offers
-0:20 Scam posting paste karo, result dikhao
-0:50 Genuine posting paste karo
-1:10 Adaption: dataset, training run, win rate screenshots
-1:40 Test result, limitations, aage ka plan
+## 9. Tools and AI disclosure
+Adaption (Adaptive Data, AutoScientist), Python, [libraries]. Parts of the code and documentation were written with help from an AI assistant (Claude).
