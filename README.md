@@ -17,3 +17,9 @@ EMSCAD sample (all fraud rows, 1500 real rows), 16 hand-written India-style exam
 - Training explanations come from keyword rules, so reasons can be generic or wrong in context.
 - The test set is 12 hand-written cases: a smoke test, not a benchmark.
 - Output is a screening aid, not proof of fraud.
+- ## Dataset & Data Pipeline
+
+- **Source Dataset:** **Real / Fake Job Posting Prediction** on Kaggle (by Shivam Bansal), containing ~18K job postings (including ~800 fake job listings) with textual and job metadata[cite: 12].
+- **License:** CC0: Public Domain[cite: 12].
+- **Dataset Preparation & Expansion:** Prepared starter training/evaluation sets (`train_500.csv`, `train.csv`, `test.csv`, `seed_jobguard.csv`) using `prepare_data.py` and expanded `train_500.csv` on Adaption (`adaptionlabs.ai`) to 6,999 rows[cite: 11, 12].
+- **Model & App:** Baseline and application scripts are provided in `baseline.py` and `app.py` (with AutoScientist training monitored separately on Adaption)[cite: 8, 11].
