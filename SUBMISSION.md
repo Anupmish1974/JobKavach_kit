@@ -28,7 +28,7 @@ This covers the expected solution of PS 01: suspicious pattern analysis, risk as
 - **Source:** Kaggle "Real / Fake Job Posting Prediction" (`fake_job_postings.csv`): 17,880 postings, 866 labelled fraudulent. Credit to the original dataset authors.
 - **Preparation:** `prepare_data.py` converts postings into prompt and completion pairs (the model is asked for risk, reasons and next step) and creates `train.csv`, `train_500.csv` and `test.csv`. `seed_jobguard.csv` containsseed_jobguard.csv is the seed file used by prepare_data.py to build the training data.
 - **Adaptive Data run:** `train_500.csv` was uploaded to Adaption. The augmented result, `train_500.csv (augmented)`, has **20,001 rows** (average prompt 172 words, completion 487 words), English, domains Hr 44%, Career-workplace 42%, Legal 4%. `train.csv` was also augmented.
-- Screenshots: `screenshots/`.
+- Screenshots: `Screenshots/`.
 
 ## 4. Model training (Adaption AutoScientist)
 - Training model: `adaption_gemma_3_4b_pt_train_500_csv_eef9b900` (Gemma 3 4B, trained with AutoScientist SFT on the augmented dataset).
