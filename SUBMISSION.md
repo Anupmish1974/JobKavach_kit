@@ -5,7 +5,7 @@
 **Team:** Nexus Coders
 **Members:** Anoop Mishra, Neetu Singh
 **Contact:** [mishraanoop204@gmail.com]9131952957
-**Demo video:** [PASTE LINK]
+**Demo video:** https://youtu.be/P-RZWXutc-s
 **GitHub:** https://github.com/Anupmish1974/JobKavach_kit
 
 ## Honest status (please read first)
