@@ -9,4 +9,4 @@ Full details, results, limitations and run steps: see [SUBMISSION.md](SUBMISSION
 
 Status: the model was trained on Adaption, but the live demo with the trained weights is not complete.
 
-Demo video: [PASTE LINK]
+Demo video: https://youtu.be/P-RZWXutc-s
