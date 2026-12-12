@@ -3,8 +3,8 @@
 **Hackathon:** AI BuildFest 2026 (Frontend Arena x Adaption)
 **Track / Problem Statement:** Track 01, AI for Trust and Security, PS 01: Intelligent Detection of Fraudulent Job and Internship Opportunities
 **Team:** Nexus Coders
-**Members:** Anoop Mishra, [MEMBER 2 NAME]
-**Contact:** [EMAIL]
+**Members:** Anoop Mishra, Neetu Singh
+**Contact:** [mishraanoop204@gmail.om]9131952957
 **Demo video:** [PASTE LINK]
 **GitHub:** https://github.com/Anupmish1974/JobKavach_kit
 
