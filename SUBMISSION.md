@@ -4,7 +4,7 @@
 **Track / Problem Statement:** Track 01, AI for Trust and Security, PS 01: Intelligent Detection of Fraudulent Job and Internship Opportunities
 **Team:** Nexus Coders
 **Members:** Anoop Mishra, Neetu Singh
-**Contact:** [mishraanoop204@gmail.om]9131952957
+**Contact:** [mishraanoop204@gmail.com]9131952957
 **Demo video:** [PASTE LINK]
 **GitHub:** https://github.com/Anupmish1974/JobKavach_kit
 
@@ -26,7 +26,7 @@ This covers the expected solution of PS 01: suspicious pattern analysis, risk as
 
 ## 3. Dataset (Adaption Adaptive Data)
 - **Source:** Kaggle "Real / Fake Job Posting Prediction" (`fake_job_postings.csv`): 17,880 postings, 866 labelled fraudulent. Credit to the original dataset authors.
-- **Preparation:** `prepare_data.py` converts postings into prompt and completion pairs (the model is asked for risk, reasons and next step) and creates `train.csv`, `train_500.csv` and `test.csv`. `seed_jobguard.csv` contains [DESCRIBE: seed_jobguard.csv contains a selected sample of labelled postings from the Kaggle dataset, used as the seed for training data.,seed_jobguard.csv is the seed file used by prepare_data.py to build the training data.].
+- **Preparation:** `prepare_data.py` converts postings into prompt and completion pairs (the model is asked for risk, reasons and next step) and creates `train.csv`, `train_500.csv` and `test.csv`. `seed_jobguard.csv` containsseed_jobguard.csv is the seed file used by prepare_data.py to build the training data.
 - **Adaptive Data run:** `train_500.csv` was uploaded to Adaption. The augmented result, `train_500.csv (augmented)`, has **20,001 rows** (average prompt 172 words, completion 487 words), English, domains Hr 44%, Career-workplace 42%, Legal 4%. `train.csv` was also augmented.
 - Screenshots: `screenshots/`.
 
